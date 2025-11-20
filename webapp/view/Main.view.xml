@@ -1,0 +1,59 @@
+<mvc:View controllerName="com.expassio.fiori.practice.fioripractice.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:forms="sap.ui.layout.form"
+    xmlns:unified="sap.ui.unified"
+    >
+    <Page id="mainPage" title="{i18n>title}">
+        <content>
+            <unified:FileUploader 
+                id="fileUploader" 
+                uploadUrl="upload" 
+                fileType="xlsx,xls" 
+                change="onFileChange" 
+                placeholder="Seleccionar archivo Excel..."
+                width="300px"
+                multiple="false"/>
+            <table:Table id="productsTable" visible="true" rows="{products>/}" selectionMode="MultiToggle">
+            <table:columns>
+                <table:Column>
+                    <Label text="Nombre"/>
+                    <table:template>
+                        <Text text="{products>nombre}"/>
+                    </table:template>
+                </table:Column>
+                <table:Column>
+                    <Label text="Categoría"/>
+                    <table:template>
+                        <Text text="{products>categoria}"/>
+                    </table:template>
+                </table:Column>
+                <table:Column>
+                    <Label text="Precio"/>
+                    <table:template>
+                        <Text text="${products>precio}"/>
+                    </table:template>
+                </table:Column>
+                <table:Column>
+                    <Label text="Fecha de Creación"/>
+                    <table:template>
+                        <Text text="{products>fechaCreacion}"/>
+                    </table:template>
+                </table:Column>
+            </table:columns>
+        </table:Table>
+            <forms:SimpleForm id="mainForm" editable="true" layout="ResponsiveGridLayout">
+                <forms:content>
+                    <Label text="Nombre"/>
+                    <Input id="nombreInput" value="{/nombre}" valueState="{parts:[{path:'/nombre'}], formatter:'.formatName'}"/>
+                    <Label text="Correo"/>
+                    <Input id="correoInput" value="{/correo}" valueState="{parts:[{path:'/correo'}], formatter:'.formatEmail'}"/>
+                    <Label text="Fecha"/>
+                    <DatePicker id="fechaPicker" value="{/fecha}" valueState="{parts:[{path:'/fecha'}], formatter:'.formatDate'}" change="validateDate"/>
+                    <Button text="Enviar" press="onSubmit"/>
+                </forms:content>
+            </forms:SimpleForm>
+        </content>
+    </Page>
+</mvc:View>

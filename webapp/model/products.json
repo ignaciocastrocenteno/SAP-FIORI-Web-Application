@@ -1,0 +1,4 @@
+[
+  {"nombre": "Producto1", "categoria": "Electrónica", "precio": 100, "fechaCreacion": "2025-08-01"},
+  {"nombre": "Producto2", "categoria": "Ropa", "precio": 50, "fechaCreacion": "2025-08-02"}
+]
